@@ -1,29 +1,57 @@
-<!-- Sección Proyectos -->
-<section id="projects" class="py-20 bg-gray-50 dark:bg-gray-800">
-    <div class="max-w-6xl mx-auto px-6">
-        <h2 class="text-3xl font-bold text-center mb-12 text-blue-400">Mis Proyectos</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div *ngFor="let proyecto of proyectos"
-                class="project-card bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-sm transition duration-300">
-                <div class="h-48 overflow-hidden">
-                    <img [src]="proyecto.imagen"
-                        alt="Dashboard administrativo moderno con gráficos y tablas de datos en tonos azules"
-                        class="w-full h-full object-cover transition duration-500 hover:scale-105 project-image" />
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold mb-2">{{ proyecto.nombre }}</h3>
-                    <div class="flex flex-wrap gap-2 mb-4">
-                    </div>
-                    <div class="flex space-x-3">
-                        <a [href]="proyecto.url" class="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a [href]="proyecto.url1" class="text-blue-500 hover:text-blue-700 dark:hover:text-blue-400">
-                            <i class="fas fa-external-link-alt"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section id="projects" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="section-eyebrow justify-center">Portafolio</span>
+      <h2 class="section-title mt-3">Proyectos destacados</h2>
+      <p class="section-subtitle mx-auto">
+        Una selección de proyectos personales y de práctica donde aplico buenas prácticas de desarrollo.
+      </p>
     </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div *ngFor="let proyecto of proyectos"
+        class="project-card card-surface overflow-hidden group">
+        <div *ngIf="proyecto.imagen; else iconHeader" class="h-48 overflow-hidden bg-ink-100 dark:bg-white/5">
+          <img [src]="proyecto.imagen" [alt]="proyecto.nombre"
+            class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+        </div>
+        <ng-template #iconHeader>
+          <div class="h-48 flex items-center justify-center bg-gradient-to-br from-brand-600 to-brand-900">
+            <i class="fas text-white/90" [ngClass]="proyecto.icono || 'fa-code'" style="font-size: 2.75rem;"></i>
+          </div>
+        </ng-template>
+        <div class="p-6">
+          <h3 class="text-lg font-bold text-ink-900 dark:text-white mb-2">{{ proyecto.nombre }}</h3>
+          <p class="text-sm text-ink-500 dark:text-ink-400 mb-4 leading-relaxed">{{ proyecto.descripcion }}</p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span *ngFor="let tag of proyecto.tags" class="px-2.5 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400">
+              {{ tag }}
+            </span>
+          </div>
+          <div class="flex gap-3 pt-4 border-t border-ink-100 dark:border-white/10">
+            <a [href]="proyecto.url" target="_blank" rel="noopener"
+              class="flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium py-2 rounded-lg border border-ink-200 dark:border-white/10 text-ink-600 dark:text-ink-300 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              <i class="fab fa-github"></i> Código
+            </a>
+            <a *ngIf="proyecto.url1" [href]="proyecto.url1" target="_blank" rel="noopener"
+              class="flex-1 inline-flex items-center justify-center gap-2 text-sm font-medium py-2 rounded-lg bg-brand-500 text-white hover:bg-brand-600 transition-colors">
+              <i class="fas fa-arrow-up-right-from-square"></i> Ver demo
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="https://github.com/oscarin12" target="_blank" rel="noopener"
+        class="flex flex-col items-center justify-center text-center gap-3 p-8 rounded-2xl border-2 border-dashed border-ink-200 dark:border-white/15 text-ink-400 hover:border-brand-500 hover:text-brand-500 transition-colors min-h-[280px]">
+        <span class="w-12 h-12 flex items-center justify-center rounded-full bg-ink-100 dark:bg-white/5">
+          <i class="fas fa-plus"></i>
+        </span>
+        <p class="font-semibold">Más proyectos en camino</p>
+        <p class="text-sm">Revisa mi GitHub para ver el resto de mi trabajo</p>
+      </a>
+
+    </div>
+  </div>
 </section>

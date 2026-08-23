@@ -1,20 +1,62 @@
+<nav class="fixed w-full top-0 z-50 border-b border-ink-100/80 dark:border-white/5 bg-white/80 dark:bg-ink-950/80 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex justify-between items-center h-[72px]">
 
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="flex items-center justify-center w-10 h-10 rounded-xl bg-brand-500 text-white font-extrabold shadow-glow group-hover:bg-brand-600 transition-colors">OM</span>
+        <span class="hidden sm:flex flex-col leading-tight">
+          <span class="font-bold text-ink-900 dark:text-white">Oscar Medina</span>
+          <span class="text-xs text-ink-400 dark:text-ink-400">Full Stack Developer</span>
+        </span>
+      </a>
 
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link">Sobre mí</a>
+        <a href="#experiencia" class="nav-link">Experiencia</a>
+        <a href="#projects" class="nav-link">Proyectos</a>
+        <a href="#skills" class="nav-link">Habilidades</a>
+        <a href="#contact" class="nav-link">Contacto</a>
+      </div>
 
-    <!-- Navegación -->
-    <nav class="fixed w-full bg-white/80 dark:bg-gray-800/80 backdrop-blur-md z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#hero" class="text-2xl font-bold text-blue-500 dark:text-blue-400">Mi Portafolio</a>
-            <div class="hidden md:flex space-x-8">
-                <a href="#about" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500">Sobre Mí</a>
-                <a href="#skills" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500">Habilidades</a>
-                <a href="#projects" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500">Proyectos</a>
-                <a href="#contact" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500">Contacto</a>
-                <a href="#experiencia" class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500">Experiencias</a>
-            </div>          
-            <div class="flex items-center space-x-4">              
-                <button (click)="descargar()">  <a class="nav-link text-gray-700 dark:text-gray-300 hover:text-blue-500"> Descargar cv </a>                  
-                </button>
-            </div>
-        </div>
-    </nav>
+      <div class="flex items-center gap-3">
+        <button
+          (click)="theme.toggle()"
+          type="button"
+          aria-label="Cambiar tema"
+          class="w-10 h-10 flex items-center justify-center rounded-xl border border-ink-200 dark:border-white/10 text-ink-500 dark:text-ink-300 hover:border-brand-500 hover:text-brand-500 transition-colors">
+          <i class="fas" [class.fa-moon]="!theme.isDark()" [class.fa-sun]="theme.isDark()"></i>
+        </button>
+
+        <button (click)="descargar()" type="button" class="hidden sm:inline-flex btn-primary !px-5 !py-2.5 text-sm">
+          <i class="fas fa-download"></i>
+          Descargar CV
+        </button>
+
+        <button
+          (click)="toggleMenu()"
+          type="button"
+          aria-label="Abrir menú"
+          class="md:hidden w-10 h-10 flex items-center justify-center rounded-xl border border-ink-200 dark:border-white/10 text-ink-600 dark:text-white">
+          <i class="fas" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="md:hidden overflow-hidden transition-[max-height] duration-300 ease-in-out border-t border-ink-100 dark:border-white/5 bg-white dark:bg-ink-950"
+    [class.max-h-96]="menuOpen"
+    [class.max-h-0]="!menuOpen">
+    <div class="px-6 py-4 flex flex-col gap-4">
+      <a href="#about" (click)="closeMenu()" class="nav-link">Sobre mí</a>
+      <a href="#experiencia" (click)="closeMenu()" class="nav-link">Experiencia</a>
+      <a href="#projects" (click)="closeMenu()" class="nav-link">Proyectos</a>
+      <a href="#skills" (click)="closeMenu()" class="nav-link">Habilidades</a>
+      <a href="#contact" (click)="closeMenu()" class="nav-link">Contacto</a>
+      <button (click)="descargar()" type="button" class="btn-primary text-sm mt-2">
+        <i class="fas fa-download"></i>
+        Descargar CV
+      </button>
+    </div>
+  </div>
+</nav>

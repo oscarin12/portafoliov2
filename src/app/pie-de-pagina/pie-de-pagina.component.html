@@ -1,24 +1,41 @@
+<footer class="bg-ink-950 text-ink-400 py-14 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-8">
 
-    <!-- Pie de Página -->
-    <footer class="bg-gray-900 text-gray-300 py-12">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <a href="#hero" class="text-2xl font-bold text-blue-400">Mi Portafolio</a>
-                    <p class="mt-2 text-sm">© 2025 Todos los derechos reservados</p>
-                </div>
-                <div class="flex space-x-6">
-                    <a href="#about" class="hover:text-blue-400">Sobre Mí</a>
-                    <a href="#skills" class="hover:text-blue-400">Habilidades</a>
-                    <a href="#projects" class="hover:text-blue-400">Proyectos</a>
-                    <a href="#contact" class="hover:text-blue-400">Contacto</a>
-                     <a href="#experiencia" class="hover:text-blue-400">Experiencias</a>
-                </div>
-            </div>
-            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-sm">
-                <p>Diseñado y desarrollado con <i class="fas fa-heart text-red-400"></i> por Oscar Medina</p>
-            </div>
-        </div>
-    </footer>
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <a href="#hero" class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-9 h-9 rounded-lg bg-brand-500 text-white font-extrabold text-sm">OM</span>
+          <span class="text-lg font-bold text-white">Oscar Medina</span>
+        </a>
+        <p class="text-sm text-center md:text-left">Ingeniero Full Stack · Web &amp; Mobile</p>
+      </div>
 
-  
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+        <a href="#about" class="hover:text-brand-400 transition-colors">Sobre mí</a>
+        <a href="#experiencia" class="hover:text-brand-400 transition-colors">Experiencia</a>
+        <a href="#projects" class="hover:text-brand-400 transition-colors">Proyectos</a>
+        <a href="#skills" class="hover:text-brand-400 transition-colors">Habilidades</a>
+        <a href="#contact" class="hover:text-brand-400 transition-colors">Contacto</a>
+      </div>
+
+      <div class="flex gap-3">
+        <a href="https://www.linkedin.com/in/oscarino" target="_blank" rel="noopener"
+          class="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 hover:border-brand-500 hover:text-brand-400 transition-colors">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/oscarin12" target="_blank" rel="noopener"
+          class="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 hover:border-brand-500 hover:text-brand-400 transition-colors">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="mailto:oscar45medina@gmail.com"
+          class="w-10 h-10 flex items-center justify-center rounded-lg border border-white/10 hover:border-brand-500 hover:text-brand-400 transition-colors">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 pt-8 border-t border-white/5 text-center text-sm">
+      <p>&copy; {{ anioActual }} Oscar Medina. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
