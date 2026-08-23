@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "build:docs": "ng build --configuration production --base-href /portafoliov2/ --output-path docs && node scripts/flatten-docs.mjs"
   },
   "private": true,
   "dependencies": {
