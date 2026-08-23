@@ -1,59 +1,84 @@
-# PortafolioV2
+# Portafolio — Oscar Medina
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.7.
+Sitio personal de portafolio construido con Angular 19 y Tailwind CSS. Presenta perfil profesional, experiencia, proyectos y contacto, con soporte de modo claro/oscuro y despliegue estático en GitHub Pages.
 
-## Development server
+**Demo:** https://oscarin12.github.io/portafoliov2/
 
-To start a local development server, run:
+## Stack técnico
 
-```bash
-ng serve
+- **Angular 19** (standalone components, sin routing — navegación por anclas con scroll suave)
+- **Tailwind CSS 3** (compilado en build time, sin CDN)
+- **Font Awesome 6** para iconografía
+- **Google Fonts** (Plus Jakarta Sans / Inter)
+- **jsPDF / html2canvas** (utilitarios de generación de PDF)
+
+## Estructura del proyecto
+
+```
+src/app/
+├── menu/            Navbar fija con menú responsive y toggle de tema
+├── home/             Hero principal
+├── quien-soy/        Sección "Sobre mí" + educación
+├── experiencias/      Timeline de experiencia laboral
+├── proyectos/         Grid de proyectos destacados
+├── habilidades/       Stack técnico por categorías
+├── contacto/          Información de contacto y redes
+├── pie-de-pagina/      Footer
+└── services/
+    └── theme.service.ts   Modo claro/oscuro persistente (localStorage)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Cada sección es un componente standalone independiente, ensamblado en `app.component.html`.
 
-## Code scaffolding
+## Desarrollo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Instalar dependencias:
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+Levantar el servidor de desarrollo:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Abre `http://localhost:4200/`. La app recarga automáticamente (HMR) al modificar el código fuente.
 
-## Running unit tests
+## Build de producción
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+Build estándar (salida en `dist/`):
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
+## Despliegue a GitHub Pages
 
-For end-to-end (e2e) testing, run:
+El sitio se publica desde la carpeta `docs/` en la rama `main` (configuración de GitHub Pages: *Deploy from branch* → `main` / `docs`).
+
+Para generar el build de producción directamente en `docs/`, con el `base-href` correcto y la carpeta ya aplanada (Angular anida el output en `docs/browser/` por defecto, lo cual no sirve para GitHub Pages):
 
 ```bash
-ng e2e
+npm run build:docs
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Este comando:
+1. Compila la app en modo producción con `--base-href /portafoliov2/`.
+2. Mueve el contenido de `docs/browser/` a la raíz de `docs/`.
+3. Elimina archivos de build innecesarios (`3rdpartylicenses.txt`, `prerendered-routes.json`).
 
-## Additional Resources
+> ⚠️ En Windows, si corres el build manualmente desde Git Bash en vez de `npm run build:docs`, ten cuidado con el flag `--base-href /portafoliov2/`: Git Bash puede reescribirlo como una ruta de Windows (MSYS path conversion). Usa PowerShell o el script `npm run build:docs`, que evita el problema.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Después de generar el build, commitea y pushea los cambios en `docs/` para publicar.
+
+## Actualizar el CV
+
+El botón "Descargar CV" sirve el archivo estático en `src/assets/cv/cv_oscar_medina.pdf`. Al reemplazarlo, corre `npm run build:docs` para que el archivo publicado en `docs/` quede sincronizado.
+
+## Tests
+
+```bash
+npm test
+```
